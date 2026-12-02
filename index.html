@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Literasi Bahasa Inggris</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7ff;--card:#fff;--ink:#4a4560;--mute:#8b86a3;--lav:#e6dcff;--mint:#d7f5e6;--peach:#ffe5d6;--sky:#d9efff;--pink:#ffdce9;--acc:#9b87e8;--ok:#5fbf92;--bad:#ee8aa6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#27233a;--card:#342f4a;--ink:#eeeaff;--mute:#aaa4c8;--lav:#4a4270;--mint:#2f5a4a;--peach:#5c4443;--sky:#35506b;--pink:#5e3a4d}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0;font-weight:800}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(155,135,232,.15)}
+.bar{height:10px;background:var(--lav);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9a8f5,#8fd8b7);transition:width .3s}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.nav button{width:34px;height:34px;border-radius:50%;border:0;background:var(--lav);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.nav button.done{background:var(--mint)}.nav button.cur{outline:3px solid var(--acc)}
+.nav button.ok{background:var(--ok);color:#fff}.nav button.bad{background:var(--bad);color:#fff}
+.passage{background:var(--sky);border-radius:18px;padding:4px 16px;font-size:.95rem}
+.passage details>summary{cursor:pointer;font-weight:800;padding:10px 0}
+.passage h3{margin:.6em 0 .2em;font-size:1rem}.passage p{margin:.5em 0}
+.thread .m{background:var(--card);border-radius:14px;padding:8px 12px;margin:8px 0}.thread b{color:var(--acc)}
+.q{font-weight:800;margin:6px 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:2px solid transparent;background:var(--peach);color:var(--ink);border-radius:16px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:.85rem}
+.opt.sel{border-color:var(--acc);background:var(--lav)}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}.opt.dis{cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:800;background:var(--acc);color:#fff;cursor:pointer}
+.btn.soft{background:var(--lav);color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.score{text-align:center;background:linear-gradient(135deg,var(--lav),var(--pink))}
+.score .n{font-size:3.4rem;font-weight:800;line-height:1}
+.exp{background:var(--mint);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.95rem}
+.rev h4{margin:.2em 0}.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:800;color:#fff}
+.hid{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🌸 Latihan Literasi Bahasa Inggris</h1>
+<p style="color:var(--mute);margin:0">20 soal · pilih jawaban, lalu lihat skor dan pembahasan di akhir.</p>
+<div class="card" id="quiz">
+  <div class="bar"><i id="pb"></i></div>
+  <div class="nav" id="nav"></div>
+  <div id="pass" class="passage"></div>
+  <div id="qbox"></div>
+  <div class="row"><button class="btn soft" id="prev">Sebelumnya</button><button class="btn" id="next">Berikutnya</button></div>
+</div>
+<div id="result" class="hid"></div>
+</main>
+<script>
+const L="ABCDE";
+const G=[
+{r:[1,6],h:`<details open><summary>Baca teks (Text 1 &amp; 2: diamond)</summary><h3>Text 1</h3>
+<p>Scientists are trying to fabricate diamonds at lower temperatures. Diamonds’ ability to deal with high electrical voltages and effectively disperse heat makes them valuable in the semiconductor sector. However, enormous heat is often needed to create diamonds.</p>
+<p>The researchers are trying to find ways to grow diamonds at lower temperatures without losing quality. They discovered that acetylene, a gas, can help grow diamonds but can also create soot, which is not useful. The key is to control the temperature. Above a certain temperature, acetylene helps grow diamonds. Below that temperature, it creates soot. Soot is a mass of impure carbon particles resulting from the incomplete combustion of hydrocarbons. Soot is considered a hazardous substance with carcinogenic properties.</p>
+<p>Hydrogen also plays a role in diamond growth. Hydrogen dissociation is crucial for transforming methane into acetylene and transporting atomic hydrogen to the diamond growth surface. More hydrogen near the surface means more diamond can form, even at lower temperatures.</p>
+<p>The researchers are also studying a special type of diamond called quantum diamond, which has nitrogen-vacancy (NV) centers. These NV centers are useful for quantum computing and sensing. The challenge is to add a single layer of hydrogen atoms to the diamond surface without damaging the NV centers.</p>
+<h3>Text 2</h3>
+<p>Carbon is a common element found in many things around us. It can form different materials, like diamond and soot, depending on how its atoms are arranged. Diamond is a form of carbon where the atoms are arranged in a crystal lattice. This structure makes diamond very hard and able to withstand high temperatures and pressures. Diamonds are used in jewellery because they sparkle, but they are also important in industry. They can cut through hard materials and are used in electronics because they conduct heat well.</p>
+<p>Soot is another form of carbon, but it is very different from diamond. Soot is made of tiny black particles that are produced when something burns incompletely, like wood or coal. It is often seen as black smoke from chimneys or car exhausts. Soot can be harmful to health if inhaled and can also cause pollution.</p>
+<p>The difference between diamond and soot comes from how the carbon atoms are arranged. In diamonds, the atoms are tightly packed in a strong, regular pattern. In soot, the atoms are loosely arranged in a random pattern, making it soft and powdery.</p>
+<p>Scientists are interested in how to control the formation of diamond and soot. By understanding the conditions that lead to each form, they can create diamonds in laboratories for various uses. For example, diamonds can be grown at lower temperatures to be used in electronics without damaging other components.</p></details>`},
+{r:[7,13],h:`<details open><summary>Baca thread forum (intermittent fasting)</summary><div class="thread">
+<div class="m"><b>Pilot</b> · May 10, 2023<br>How can people constantly do intermittent fasting?</div>
+<div class="m"><b>Kaydee</b> · May 11, 2023<br>I will have black coffee in the morning and infused water for the rest of the day. I eat only between 12 and 6. Going to bed with my stomach numbling was not fun, but I can’t argue with the results down 60 pounds over about 6 or so months see my before-after pbound</div>
+<div class="m"><b>Denise</b> · May 12, 2023<br>I fill up with mineral water and realize that my stomach needs to shrink before it gets used to it</div>
+<div class="m"><b>Switchdm</b> · May 12, 2023<br>I think it’s worth nothing that intermittent fasting doesn’t have to be done to any extremes. I’ve lost about 45 lbs in a year with zero exercise and only clean eating. Some people believe that you can only have an 8-hour window for eating, but I simply don’t believe in it. It’s too strict and unrealistic to follow.</div>
+<div class="m"><b>Reno</b> · May 13, 2023<br>Exercise makes your body great! Visit our gym and get a free trial coupon for a week, including pool and spa. If you decide to register now, get 50% off from our recommended trainers and nutritionists</div>
+<div class="m"><b>Mortgage</b> · May 13, 2023<br>Instead of coffee. I use caffeine tablets very cheap 200 mg tablets off Amazons. I cut them in half and take it with a multivitamin every morning to help me do intermittent fasting.</div>
+<div class="m"><b>Mismoonlight</b> · May 13, 2023<br>Don’t start with long fasts. Eliminate highly processed junk foods. They’re literally formulated to trigger cravings. Fasting is easier if you eat satiating and healthy foods. Satiating foods keep you fuller longer. You can google the satiety index to get an idea of how satiating different foods are</div></div></details>`},
+{r:[14,19],h:`<details open><summary>Baca teks (Text 1 &amp; 2: hard sell vs soft sell)</summary><h3>Text 1</h3>
+<p>“Hard sell” as a term saw its first use in the United States in the 1950s to describe sales and advertising practices that are aggressive in nature. Hard-sell tactics put immediate pressure on a prospective client. They can include abrupt language, cold calls, or unwanted pitches. They’re intended to keep pushing a client to buy even if the client has said, “no.” The accepted standard practice is to keep pushing until the client has said “no” three times.</p>
+<p>Hard selling may be characterized by various techniques that provoke the consumer, flatter them, and play on their fear of missing out. The goal is to convince them that buying a product will be a smart decision that will improve their lives.</p>
+<p>A hard sell technique used to sell a car, for example, might focus on the limited availability of the particular model. It could emphasize how other people are waiting to purchase the vehicle and how prices might increase if the consumer walks off the lot. Hard selling is often associated with unethical salespeople. They may attempt to misinform the consumer, withhold information from them, or even lie to them.</p>
+<p>Despite the negative perception consumers have of hard-sell tactics, they provide some advantages. For example, the immediacy of the hard sell can be an advantage. It is effective in dealing with the fact that most people tend to delay purchases and will postpone making decisions. This holds true even if it involves something that would immediately improve their lives.</p>
+<p>For the salesperson, hard sells provide immediate rewards, especially for 100% commission-based jobs. The seller avoids wasting time following up with customers, who will likely decline the sale as time passes. Also, with a shortened sales cycle, the salesperson has more time to focus on other sales. This leads to a better ability to meet sales goals. Hard-sell tactics are also effective at shutting out competition as customers have little to no time to compare.</p>
+<h3>Text 2</h3>
+<p>Chances are, you are familiar with the hard sell. Hard sell is asking for the sale in a straightforward manner in an effort to close as quickly as possible. However, soft sell involves an entirely different strategy from hard selling. It prioritizes the quality of your relationship with your prospects over how quickly you can land the sale.</p>
+<p>Nevertheless, soft sell is not synonymous with “passive.” Granted, sales reps don’t ask directly for the sale right away. However, they who use a soft sell approach must be persistent throughout the sales process. They also need to be knowledgeable about the product they are offering to establish their expertise. Balancing persistence and product knowledge is crucial for successfully employing a soft sell strategy.</p>
+<p>In addition, sales reps must balance persistence and product knowledge with relatability to the prospect. They should keep a conversational tone to help buyers feel comfortable throughout the process. Soft sells are masters at keeping prospects engaged for the long haul without turning them off with aggressive sales tactics.</p>
+<p>For example, a sales rep works for a company that offers custom nutrition supplements. He could scare off potential customers by reaching out to prospects. He might attempt to push them into a sale right away, creating a less favorable impression.</p>
+<p>A rep for this type of company could have better results by asking prospects what their current nutrition looks like. He can then allow them to explain their current wellness goals and personal situation. From there, this rep could suggest his custom supplement assessment. Finally, this rep offers subscription as a solution to help the prospects reach their wellness goals.</p></details>`},
+{r:[20,20],h:`<details open><summary>Baca teks (Text 2: nyamuk Aedes aegypti)</summary><h3>Text 2</h3>
+<p>In a laboratory in downtown Medellin, Colombia, it is lunchtime. A technician in a white coat enters a steamy nursery carrying a loaded tray. She navigates between rows of white mesh cages, each the size of a mini-fridge, and slides a thin tray of blood into each one. In response, all 100,000 charges inside begin to whir and emit an excited hum.</p>
+<p>This is a mosquito factory, churning out over 30 million adult Aedes aegypti mosquitoes weekly, identifiable by the distinctive white polka dots on their wiry black legs. The female mosquitoes in the broodstock are fed on discarded blood bank donations and horse blood. Eventually, some of their progeny will be released into cities and towns in Colombia’s verdant river valleys, including Medellin and Cali. Some might see this as a sophisticated mosquito factory. However, others strongly view it as a groundbreaking experiment that holds promise in the relentless fight against mosquito-borne diseases.</p></details>`}];
+// [soal, opsi, indeks jawaban benar, pembahasan]
+const Q=[
+["According to Text 1, hydrogen dissociation is important in the diamond growth process because it...",["can be accelerated using methane to form NV centers without damaging the diamond’s surface","can react with acetylene to produce soot that can grow diamonds at low temperatures","produces soot that accelerates diamond growth at relatively low temperatures","can react with methane to prevent the formation of soot, which is toxic to diamond growth","converses methane into acetylene and delivers atomic hydrogen to the diamond growth surface"],4,"Teks 1 menyatakan bahwa hydrogen dissociation “crucial for transforming methane into acetylene and transporting atomic hydrogen to the diamond growth surface”. Pernyataan ini sesuai dengan opsi E."],
+["The word They in Text 2 Paragraph 1 refers to ....",["Hard materials","Atoms","Temperatures and pressures","Diamonds","Electronics"],3,"Kalimat sebelum kata ganti “They” membahas “Diamonds are used in jewellery ... they are also important in industry”, sehingga kata ganti tersebut merujuk pada Diamonds (opsi D)."],
+["Information about types of carbon products that are harmful to health can be found in ...",["Text 1 Paragraph 1 and Text 2 Paragraph 1","Text 1 Paragraph 2 and Text 2 Paragraph 2","Text 1 Paragraph 3 and Text 2 Paragraph 1","Text 1 Paragraph 3 and Text 2 Paragraph 3","Text 1 Paragraph 4 and Text 2 Paragraph 4"],1,"Teks 1 Paragraf 2 menyebut soot sebagai “a hazardous substance with carcinogenic properties”, dan Teks 2 Paragraf 2 menyatakan “soot can be harmful to health if inhaled”. Keduanya terdapat pada paragraf ke-2 masing-masing teks, sesuai opsi B."],
+["What is the relationship between Text 1 and Text 2?",["Text 1 explains two types of carbon structure, and the growth process of soot is discussed in Text 2.","Text 2 highlights the forms of carbon structure, while Text 1 illustrates the growth process of one of the forms.","Text 2 outlines the utilization of one type of carbon structure in the electronics industry described in Text 1.","Both texts explain the use of methane gas and acetylene gas in the low-temperature diamond growth process.","Both texts explain the process of diamond growth for use in the electronics industry."],1,"Teks 2 memaparkan dua bentuk struktur karbon (berlian dan jelaga) berdasarkan susunan atomnya, sedangkan Teks 1 menjelaskan proses pertumbuhan salah satu bentuk tersebut, yaitu berlian. Hubungan ini sesuai opsi B."],
+["Based on the two texts, which of the following will most likely happen in the future?",["The use of diamond in the electronics industry will become more widespread in line with the development of low-temperature diamond growth methods.","The nitrogen-vacancy centers will be used in quantum computing industries to create an efficient mechanism of low temperature diamond growth.","The use of soot as a raw material for electronic components will increase due to the successful growth of diamond at low temperatures.","Methane and acetylene gases will increasingly be used along with hydrogen to produce sparkle and expensive jewellery like diamonds.","Soot, another form of carbon, will be widely produced by burning wood or coal and will be used in car exhaust."],0,"Kedua teks menekankan nilai berlian bagi sektor elektronik dan semikonduktor, serta upaya menumbuhkannya pada suhu rendah agar makin layak diproduksi, sehingga prediksi yang paling didukung adalah opsi A."],
+["Based on Text 1 and Text 2, which of the following recommendations is appropriate to be implemented?",["Diamonds should be widely used in jewellery industry due to their mechanical properties as hard materials and heat conductors.","The low-temperature diamond growth process should be continuously developed for application in the production of electronic components.","The low-temperature diamond fabrication process should be continuously developed for wide applications of diamond materials in electronic goods.","Hydrogen dissociation should be used in transporting methane into acetylene gas as a catalyst in the process of the diamond growth at low temperatures.","The use of hydrogen, methane, and acetylene gases in the low-temperature diamond growth process should be reduced due to their dangers to human health."],1,"Kedua teks hanya mendukung manfaat berlian pada sektor semikonduktor dan komponen elektronik, bukan “wide applications” pada berbagai barang elektronik secara umum seperti pada opsi C. Rekomendasi yang paling tepat dan tidak berlebihan adalah opsi B."],
+["Which of the following is the issue stated at the beginning of the thread?",["Suggesting tips for continuous intermittent fasting","Exploring strategies for occasional intermittent fasting","Finding ways for continuous intermittent fasting","Explaining various ways for nonstop intermittent fasting","Identifying factors for spontaneous intermittent fasting"],2,"Pertanyaan Pilot, “How can people constantly do intermittent fasting?”, menanyakan cara (how can = finding ways) untuk berpuasa secara terus-menerus (constantly = continuous), sesuai opsi C."],
+["Who provides a tip on consuming only liquid up to noon by giving evidence?",["Kaydee","Denise","Switchdm","Reno","Mismoonlight"],0,"Kaydee menuliskan “I will have black coffee in the morning and infused water for the rest of the day. I eat only between 12 and 6”, lalu memberi bukti hasil “down 60 pounds over about 6 or so months”, sesuai opsi A."],
+["Who suggests to just drink plenty of mineral water to make the body adjust to intermittent fasting?",["Kaydee","Denise","Switchdm","Reno","Mismoonlight"],1,"Denise menuliskan “I fill up with mineral water and realize that my stomach needs to shrink before it gets used to it”, sesuai opsi B."],
+["The purpose of Switchdm’s post is to .....",["inform that only clean food must be consumed","recommend that extreme actions should be avoided","persuade that it is important to wait for 6 hours to eat after waking up","explain the importance of following a strict routine","suggest that Pilot eats within an 8 hour window"],1,"Switchdm menegaskan bahwa intermittent fasting “doesn’t have to be done to any extremes” dan menyebut aturan yang terlalu ketat sebagai “too strict and unrealistic”. Tujuan postingannya sesuai opsi B."],
+["Who posts the least relevant answer to Pilot’s question?",["Kaydee","Denise","Switchdm","Reno","Mismoonlight"],3,"Postingan Reno hanya berisi iklan gym dan promo diskon, tidak menjawab pertanyaan Pilot tentang cara melakukan intermittent fasting, sesuai opsi D."],
+["The word “Eliminate” in Mismoonlight’s post is closest in meaning to...",["limit","avoid","separate","decrease","illustrate"],1,"Pada kalimat “Eliminate highly processed junk foods”, kata eliminate berarti menyingkirkan atau tidak mengonsumsi sama sekali, sehingga makna terdekatnya adalah opsi B."],
+["What is the tone of the thread regarding intermittent fasting?",["speculative","Disapproving","Hearty","sympathetic","supportive"],4,"Sebagian besar komentar pada thread berisi dukungan, tips, dan pengalaman pribadi yang membantu, sehingga nada keseluruhan thread sesuai opsi E."],
+["According to Text 1, what is the primary goal of hard sell tactics?",["Promoting competition","Providing sales rewards","Understanding the consumer","Encouraging informed decision-making","Pressuring the client to make a purchase"],4,"Teks 1 menyatakan hard-sell tactics “put immediate pressure on a prospective client” dan bertujuan “keep pushing a client to buy”, sesuai opsi E."],
+["The phrase “shortened sales cycle” in Text 1 Paragraph 5 is similar to ....",["the narrowing distance between the salesperson and the customer","shorter explanations needed by the customer to buy a product","decreased time required for a salesperson to close a deal","instant profits generated from the sales of the products","fewer steps involved in convincing the customer"],2,"Frasa “shortened sales cycle” merujuk pada waktu yang dibutuhkan sales untuk menutup transaksi menjadi lebih singkat, sesuai opsi C."],
+["Which of the following is the best main idea of Text 1?",["As an aggressive sales approach that applies immediate pressure on clients, hard sell is still advantageous for the salesperson.","The procedure in hard selling is to persist until the client has expressed a negative response.","Hard sell was originated in the United States in the 1950s.","Aggressive sales tactics are frequently linked with dishonest salespersons.","Hard sell is successful in addressing the tendency of most individuals to procrastinate on purchases and delay decision-making."],0,"Teks 1 membahas hard sell sebagai pendekatan agresif yang menekan klien namun tetap menguraikan keuntungannya bagi sales, sehingga gagasan utama yang mencakup keseluruhan teks adalah opsi A."],
+["Which of the following best restates the sentence “Balancing persistence and product knowledge is crucial for successfully employing a soft sell strategy.” in Text 2 Paragraph 2?",["Soft selling is more about knowing your product deeply than persisting in the face of rejections.","In successfully applying soft sell tactics, being tenacious is not enough because you must know your product well, too.","Having persistence and product knowledge is the minimum requirement of hard sell tactics.","Successful soft sell salespersons will prioritize persistence over product knowledge in their strategies.","Balancing two contradictory personalities is the ingredient for successful soft sell strategies."],1,"Kalimat asli menekankan bahwa ketekunan dan pengetahuan produk harus seimbang. Parafrase yang tepat adalah opsi B."],
+["The purpose of Text 2 is to .....",["show that soft selling is better than hard selling in marketing","argue that soft selling is probably not the best strategy when it comes to generating profits","highlight the significance of persistence, product knowledge, and relatability in soft selling","suggest salespersons to maintain a casual and friendly manner during the entire process of transactions","discourage the sales team from trying to push customers to make a quick purchase as this will leave a bad impression"],2,"Teks 2 secara eksplisit membahas pentingnya persistence, product knowledge, dan relatability dalam soft selling, sesuai opsi C."],
+["Which of the following statements shows the author’s negative attitude toward hard selling?",["Hard selling is often associated with unethical salespeople.","Despite the negative perception consumers have of hard-sell tactics, they provide some advantages.","For the salesperson, hard sells provide immediate rewards, especially for 100% commission-based jobs.","It prioritizes the quality of your relationship with your prospects over how quickly you can land the sale.","From there, this rep could suggest his custom supplement assessment."],0,"Kalimat pada opsi A secara langsung mengaitkan hard selling dengan hal negatif (tidak etis), sehingga menunjukkan sikap negatif penulis."],
+["The word “their” in Text 2 Paragraph 2 refers to",["bank donations","wiry black legs","the female mosquitoes","cities and towns","white polka dots"],2,"Kalimat “The female mosquitoes in the broodstock are fed ... Eventually, some of their progeny will be released ...” menunjukkan bahwa their merujuk pada opsi C."]];
+const ans=Array(20).fill(null);let cur=0,done=false;
+const $=id=>document.getElementById(id);
+const gOf=i=>G.find(g=>i+1>=g.r[0]&&i+1<=g.r[1]);
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  const q=Q[cur],g=gOf(cur);
+  $("pass").innerHTML=g.h;
+  $("qbox").innerHTML=`<div class="q">${cur+1}. ${esc(q[0])}</div>`+q[1].map((o,i)=>{
+    let c="opt";if(done){c+=" dis";if(i===q[2])c+=" ok";else if(ans[cur]===i)c+=" bad"}else if(ans[cur]===i)c+=" sel";
+    return `<button class="${c}" data-i="${i}"><b>${L[i]}</b><span>${esc(o)}</span></button>`}).join("");
+  if(!done)document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.i;render()});
+  $("pb").style.width=(ans.filter(a=>a!==null).length/20*100)+"%";
+  $("nav").innerHTML=Q.map((_,i)=>`<button class="${i===cur?"cur ":""}${ans[i]!==null?"done":""}" data-n="${i}" aria-label="Soal ${i+1}">${i+1}</button>`).join("");
+  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{cur=+b.dataset.n;render()});
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===19?"Selesai & lihat skor":"Berikutnya";
+}
+$("prev").onclick=()=>{cur--;render();window.scrollTo(0,0)};
+$("next").onclick=()=>{
+  if(cur<19){cur++;render();window.scrollTo(0,0);return}
+  const un=ans.filter(a=>a===null).length;
+  if(un&&!confirm(un+" soal belum dijawab. Tetap lihat skor?"))return;
+  finish();
+};
+function finish(){
+  done=true;$("quiz").classList.add("hid");
+  const ok=Q.filter((q,i)=>ans[i]===q[2]).length,pts=Math.round(ok/20*100);
+  const msg=pts>=80?"Hebat sekali! 🎉":pts>=60?"Bagus, tinggal sedikit lagi ✨":"Tetap semangat, baca pembahasannya ya 🌱";
+  $("result").classList.remove("hid");
+  $("result").innerHTML=`<div class="card score"><div class="n">${pts}</div><p style="margin:.3em 0">${ok} benar dari 20 soal · ${20-ok-ans.filter(a=>a===null).length} salah · ${ans.filter(a=>a===null).length} kosong</p><p style="font-weight:800;margin:.3em 0">${msg}</p><button class="btn" id="again">Ulangi latihan</button></div><h2 style="margin:20px 4px 0">Pembahasan</h2>`+
+  Q.map((q,i)=>{const a=ans[i],r=a===q[2];
+    return `<div class="card rev"><h4>${i+1}. ${esc(q[0])} <span class="tag" style="background:${r?"var(--ok)":"var(--bad)"}">${a===null?"Kosong":r?"Benar":"Salah"}</span></h4>`+
+    q[1].map((o,j)=>`<div class="opt dis ${j===q[2]?"ok":j===a?"bad":""}" style="margin:6px 0"><b>${L[j]}</b><span>${esc(o)}</span></div>`).join("")+
+    `<div class="exp"><b>Jawaban: ${L[q[2]]}.</b> ${esc(q[3])}</div></div>`}).join("");
+  $("again").onclick=()=>{ans.fill(null);cur=0;done=false;$("result").classList.add("hid");$("quiz").classList.remove("hid");render();window.scrollTo(0,0)};
+  window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
